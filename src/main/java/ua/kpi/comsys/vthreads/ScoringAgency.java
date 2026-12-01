@@ -13,7 +13,6 @@ public interface ScoringAgency {
             ThreadLocalRandom random = ThreadLocalRandom.current();
 
             try {
-                // імітація затримки зовнішнього сервісу
                 Thread.sleep(random.nextInt(300, 701));
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();

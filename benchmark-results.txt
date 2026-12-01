@@ -1,0 +1,73 @@
+> Task :compileJava
+> Task :processResources NO-SOURCE
+> Task :classes
+
+> Task :run
+========================================
+FINANCIAL SCORING PERFORMANCE BENCHMARK
+========================================
+Java version: 25.0.5.1
+Available processors: 10
+Warm-up requests: 1000
+Execution requests: 10000
+
+========================================
+ThreadPoolExecutor
+========================================
+Warm-up phase started...
+Warm-up phase completed.
+Execution phase started...
+
+Execution phase completed.
+Total time: 151670.31 ms
+Throughput: 65.93 ops/sec
+Latency p50: 75914.82 ms
+Latency p95: 143997.67 ms
+Latency p99: 150069.01 ms
+Peak platform threads: 117
+Heap usage: 94.78 MB
+
+========================================
+CompletableFuture
+========================================
+Warm-up phase started...
+Warm-up phase completed.
+Execution phase started...
+
+Execution phase completed.
+Total time: 151218.35 ms
+Throughput: 66.13 ops/sec
+Latency p50: 75741.57 ms
+Latency p95: 143629.31 ms
+Latency p99: 149635.55 ms
+Peak platform threads: 117
+Heap usage: 53.07 MB
+
+========================================
+Virtual Threads
+========================================
+Warm-up phase started...
+Warm-up phase completed.
+Execution phase started...
+
+Execution phase completed.
+Total time: 720.83 ms
+Throughput: 13872.86 ops/sec
+Latency p50: 629.37 ms
+Latency p95: 704.40 ms
+Latency p99: 713.44 ms
+Peak platform threads: 18
+Heap usage: 132.97 MB
+
+PERFORMANCE COMPARISON
+-----------------------------------------------------------------------------------------------------------------------------
+Approach                    Time (ms)        Ops/sec      p50 (ms)      p95 (ms)      p99 (ms)    Threads    Heap (MB)
+-----------------------------------------------------------------------------------------------------------------------------
+ThreadPoolExecutor          151670.31          65.93      75914.82     143997.67     150069.01        117        94.78
+CompletableFuture           151218.35          66.13      75741.57     143629.31     149635.55        117        53.07
+Virtual Threads                720.83       13872.86        629.37        704.40        713.44         18       132.97
+-----------------------------------------------------------------------------------------------------------------------------
+
+BUILD SUCCESSFUL in 5m 36s
+2 actionable tasks: 2 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

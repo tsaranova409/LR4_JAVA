@@ -1,5 +1,6 @@
 plugins {
     java
+    application
 }
 
 group = "ua.kpi.comsys"
@@ -22,4 +23,10 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+application {
+    mainClass.set(
+        "ua.kpi.comsys.vthreads.PerformanceBenchmarkMain"
+    )
 }

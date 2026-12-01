@@ -16,7 +16,6 @@ final class ScoringSupport {
     private ScoringSupport() {
     }
 
-    // валідація кредитної заявки
     static void validate(CreditRequest request) {
 
         if (request == null) {
@@ -53,7 +52,7 @@ final class ScoringSupport {
         }
     }
 
-    // обчислення фінального бала та формування рішення
+
     static ScoringVerdict createVerdict(
             CreditRequest request,
             List<RiskScore> scores,

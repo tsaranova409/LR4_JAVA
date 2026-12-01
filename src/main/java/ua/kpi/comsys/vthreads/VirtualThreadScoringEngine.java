@@ -31,7 +31,6 @@ public class VirtualThreadScoringEngine
         List<Future<RiskScore>> futures = new ArrayList<>();
 
         try {
-            // виконання запитів у віртуальних потоках
             for (ScoringAgency agency : agencies) {
                 futures.add(
                         executor.submit(() -> agency.evaluate(request))

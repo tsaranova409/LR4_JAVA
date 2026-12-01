@@ -22,8 +22,8 @@ public class ThreadPoolScoringEngine
         this.agencies = List.copyOf(agencies);
 
         executor = new ThreadPoolExecutor(
-                10,
-                10,
+                100,
+                100,
                 0L,
                 TimeUnit.MILLISECONDS,
                 new LinkedBlockingQueue<>()
@@ -39,7 +39,6 @@ public class ThreadPoolScoringEngine
         List<Future<RiskScore>> futures = new ArrayList<>();
 
         try {
-            // паралельний запуск запитів до агентств
             for (ScoringAgency agency : agencies) {
                 futures.add(
                         executor.submit(() -> agency.evaluate(request))

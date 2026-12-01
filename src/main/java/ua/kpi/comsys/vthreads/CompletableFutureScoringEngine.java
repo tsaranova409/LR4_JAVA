@@ -18,7 +18,7 @@ public class CompletableFutureScoringEngine
 
     CompletableFutureScoringEngine(List<ScoringAgency> agencies) {
         this.agencies = List.copyOf(agencies);
-        executor = Executors.newFixedThreadPool(10);
+        executor = Executors.newFixedThreadPool(100);
     }
 
     @Override
@@ -40,7 +40,7 @@ public class CompletableFutureScoringEngine
         ScoringSupport.validate(request);
         long startTime = System.nanoTime();
 
-        // асинхронне опитування агентств
+
         List<CompletableFuture<RiskScore>> futures = agencies.stream()
                 .map(agency -> CompletableFuture.supplyAsync(
                         () -> agency.evaluate(request),
@@ -53,7 +53,7 @@ public class CompletableFutureScoringEngine
                         futures.toArray(CompletableFuture[]::new)
                 );
 
-        // об'єднання результатів
+
         return allCompleted.thenApply(ignored -> {
 
             List<RiskScore> scores = futures.stream()
